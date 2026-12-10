@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">Admin - Manage Doctors</h1>
+    <p class="text-slate-600 mt-2">Create, view, update and delete doctors.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% for msg in messages %}
+        <p class="bg-green-100 p-3 mt-4 rounded">{{ msg }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="flex gap-3 mt-6">
+        <a href="/admin/doctors/create" class="bg-cyan-700 text-white px-4 py-2 rounded">+ Add Doctor</a>
+        <a href="/create/specialties/" class="bg-slate-700 text-white px-4 py-2 rounded">Seed Specialties</a>
+        <a href="/add/doctors/" class="bg-slate-700 text-white px-4 py-2 rounded">Seed Doctors</a>
+    </div>
+
+    <table class="w-full mt-6 border">
+        <tr class="bg-slate-100">
+            <th class="p-3 text-left">Name</th>
+            <th class="p-3 text-left">Specialty</th>
+            <th class="p-3 text-left">Licence Number</th>
+            <th class="p-3 text-left">Availability</th>
+            <th class="p-3 text-left">Actions</th>
+        </tr>
+        {% for doctor in doctors %}
+        <tr class="border-t">
+            <td class="p-3">Dr. {{ doctor.first_name }} {{ doctor.last_name }}</td>
+            <td class="p-3">{{ doctor.specialty.name if doctor.specialty else doctor.specialty_slug }}</td>
+            <td class="p-3">{{ doctor.license_number }}</td>
+            <td class="p-3">{{ doctor.availability }}</td>
+            <td class="p-3 flex gap-2 items-center">
+                <a href="/update/doctor/{{ doctor.id }}" class="text-cyan-700 font-bold">Edit</a>
+                <form method="POST" action="/delete/doctor/{{ doctor.id }}" onsubmit="return confirm('Delete this doctor?')">
+                    <button class="text-red-600 font-bold">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if not doctors %}
+    <p class="mt-6 text-slate-500">No doctors yet. Click Seed Specialties, then Seed Doctors.</p>
+    {% endif %}
+</section>
+{% endblock %}

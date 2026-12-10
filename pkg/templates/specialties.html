@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">Our Specialties</h1>
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+        {% for specialty in specialties %}
+        <div class="border rounded-2xl p-5">
+            <h2 class="text-xl font-bold">{{ specialty.name }}</h2>
+            <p class="text-slate-600 mt-1">{{ specialty.description }}</p>
+            <p class="text-sm mt-3">{{ specialty.doctors|length }} doctor(s)</p>
+            <a href="/doctors?specialty={{ specialty.name|lower }}" class="text-cyan-700 font-bold text-sm">View doctors →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

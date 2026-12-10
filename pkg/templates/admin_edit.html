@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="max-w-2xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">Edit Doctor</h1>
+    <form method="POST" class="mt-6 flex flex-col gap-4">
+        <input name="first_name" value="{{ doctor.first_name }}" class="border p-3 rounded" placeholder="First Name">
+        <input name="last_name" value="{{ doctor.last_name }}" class="border p-3 rounded" placeholder="Last Name">
+        <input name="email" value="{{ doctor.email or '' }}" class="border p-3 rounded" placeholder="Email">
+        <input name="phone_number" value="{{ doctor.phone_number or '' }}" class="border p-3 rounded" placeholder="Phone">
+        <input name="license_number" value="{{ doctor.license_number }}" class="border p-3 rounded" placeholder="Licence Number">
+        <input name="availability" value="{{ doctor.availability }}" class="border p-3 rounded" placeholder="Availability">
+        <input name="conditions" value="{{ doctor.conditions }}" class="border p-3 rounded" placeholder="Conditions">
+        <input name="consultation_fee" value="{{ doctor.consultation_fee or '' }}" class="border p-3 rounded" placeholder="Consultation Fee">
+        <input name="specialty_slug" value="{{ doctor.specialty_slug }}" class="border p-3 rounded" placeholder="Specialty slug">
+        <select name="specialty_id" class="border p-3 rounded">
+            {% for s in specialties %}
+            <option value="{{ s.id }}" {% if s.id == doctor.specialty_id %}selected{% endif %}>{{ s.name }}</option>
+            {% endfor %}
+        </select>
+        <button class="bg-cyan-700 text-white px-4 py-3 rounded">Save Changes</button>
+    </form>
+</section>
+{% endblock %}

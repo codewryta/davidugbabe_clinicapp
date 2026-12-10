@@ -1,0 +1,9 @@
+﻿venv/
+.venv/
+vclinicapp/
+__pycache__/
+*.py[cod]
+instance/
+.env
+*.db
+*.sqlite3

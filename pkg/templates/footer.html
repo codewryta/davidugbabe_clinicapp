@@ -1,0 +1,35 @@
+        
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 mt-0">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-8">
+            <div>
+                <p class="text-white font-bold text-lg">ClinicMaster</p>
+                <p class="text-sm mt-2">Modern, compassionate care — from general check-ups to specialist treatment.</p>
+            </div>
+            <div>
+                <p class="text-white font-bold mb-3">Pages</p>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="{{url_for('home')}}">Home</a></li>
+                    <li><a href="{{url_for('doctors')}}">Doctors</a></li>
+                    <li><a href="{{url_for('specialties')}}">Specialties</a></li>
+                    <li><a href="{{url_for('contact')}}">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-white font-bold mb-3">Specialties</p>
+                <ul class="space-y-2 text-sm">
+                    <li>Cardiology</li>
+                    <li>Paediatrics</li>
+                    <li>Dermatology</li>
+                    <li>General Medicine</li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-white font-bold mb-3">Opening Hours</p>
+                <p class="text-sm">Mon – Fri: 8:00 – 18:00<br>Sat: 9:00 – 13:00<br>Sun: Emergency only</p>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-4 text-center text-sm">
+            © <span id="year"></span> ClinicMaster. All rights reserved.
+        </div>
+    </footer>

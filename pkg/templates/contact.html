@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | ClinicMaster{% endblock %}
+{% block main %}
+    <!-- CONTACT SECTION -->
+    <section class="max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-2 gap-10">
+
+        <!-- LEFT COLUMN: CONTACT DETAILS -->
+        <div>
+            <h1 class="text-4xl font-extrabold">Contact Us</h1>
+            <p class="text-slate-500 mt-2">Questions, bookings, or emergencies — reach us here.</p>
+
+            <div class="space-y-4 mt-7">
+                <div class="bg-white p-5 rounded-2xl border">
+                    <b>📍 Address</b>
+                    <p class="text-sm text-slate-500">12 Health Avenue, Lagos</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border">
+                    <b>📞 Phone</b>
+                    <p class="text-sm text-slate-500">555-0100 (Appointments) • Emergency: 555-0100</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border">
+                    <b>✉️ Email</b>
+                    <p class="text-sm text-slate-500">hello@clinicmaster.example</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border">
+                    <b>🕒 Hours</b>
+                    <p class="text-sm text-slate-500">Mon–Fri 8:00–18:00 • Sat 9:00–13:00 • Sun: Emergency only</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: CONTACT FORM -->
+        <div class="bg-white rounded-3xl p-6 border h-fit">
+            <h2 class="font-bold text-xl">Send us a message</h2>
+            <form data-demo class="mt-4 space-y-3">
+                <input required placeholder="Full name" class="w-full border rounded-xl px-4 py-3">
+                <input required type="email" placeholder="Email" class="w-full border rounded-xl px-4 py-3">
+                <select class="w-full border rounded-xl px-4 py-3">
+                    <option>General enquiry</option>
+                    <option>Book appointment</option>
+                    <option>Cardiology</option>
+                    <option>Paediatrics</option>
+                    <option>Dermatology</option>
+                    <option>General Medicine</option>
+                </select>
+                <textarea required rows="4" placeholder="How can we help?" class="w-full border rounded-xl px-4 py-3"></textarea>
+                <button class="w-full bg-cyan-700 text-white py-3 rounded-xl font-bold">Send Message</button>
+                <p id="formMsg" class="hidden text-green-700 text-sm bg-green-50 p-3 rounded-xl"></p>
+            </form>
+        </div>
+
+    </section>
+
+{% endblock %}
