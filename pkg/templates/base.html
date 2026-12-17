@@ -2,23 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Home | ClinicMaster{% endblock %}</title>
+    <title>{% block title %}ClinicMaster{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{{url_for('static', filename='/css/style.css')}}">
-    <link rel="stylesheet" href="{{url_for('static', filename='/css/tailwind.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
 </head>
 <body class="bg-slate-50 text-slate-800">
-    {% include 'navbar.html' %}
 
-    {% block hero %} 
-    {% endblock %}
+{% include 'page/navbar.html' %}
 
-    {% block main %}
-    {% endblock %}
-  
-    {% include 'footer.html' %}
+{% block hero %}{% endblock %}
+{% block main %}{% endblock %}
 
-    <script src="{{url_for('static', filename='js/main.js')}}"></script>
+{% include 'page/footer.html' %}
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

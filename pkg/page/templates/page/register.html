@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="max-w-md mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">Register</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <p class="p-3 rounded mt-3 {{ 'bg-green-100' if category == 'success' else 'bg-red-100' }}">{{ msg }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" class="mt-6 flex flex-col gap-4">
+        {{ form.hidden_tag() }}   {# CSRF token + any hidden fields #}
+
+        {{ form.first_name(class="border p-3 rounded", placeholder="First Name") }}
+        {% for e in form.first_name.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.last_name(class="border p-3 rounded", placeholder="Last Name") }}
+        {% for e in form.last_name.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.email(class="border p-3 rounded", placeholder="Email") }}
+        {% for e in form.email.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.phone_number(class="border p-3 rounded", placeholder="Phone Number") }}
+        {% for e in form.phone_number.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.role(class="border p-3 rounded") }}
+        {% for e in form.role.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.password(class="border p-3 rounded", placeholder="Password") }}
+        {% for e in form.password.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.confirm_password(class="border p-3 rounded", placeholder="Confirm Password") }}
+        {% for e in form.confirm_password.errors %}<p class="text-red-600 text-sm">{{ e }}</p>{% endfor %}
+
+        {{ form.submit(class="bg-cyan-700 text-white px-4 py-3 rounded") }}
+    </form>
+</section>
+{% endblock %}

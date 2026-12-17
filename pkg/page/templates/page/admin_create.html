@@ -12,6 +12,7 @@
         <input name="conditions" class="border p-3 rounded" placeholder="Conditions">
         <input name="consultation_fee" class="border p-3 rounded" placeholder="Consultation Fee">
         <input name="specialty_slug" class="border p-3 rounded" placeholder="Specialty slug e.g. cardiology">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <select name="specialty_id" class="border p-3 rounded">
             {% for s in specialties %}
             <option value="{{ s.id }}">{{ s.name }}</option>

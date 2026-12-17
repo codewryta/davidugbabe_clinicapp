@@ -11,9 +11,10 @@
     {% endwith %}
 
     <div class="flex gap-3 mt-6">
-        <a href="/admin/doctors/create" class="bg-cyan-700 text-white px-4 py-2 rounded">+ Add Doctor</a>
-        <a href="/create/specialties/" class="bg-slate-700 text-white px-4 py-2 rounded">Seed Specialties</a>
-        <a href="/add/doctors/" class="bg-slate-700 text-white px-4 py-2 rounded">Seed Doctors</a>
+        <a href="{{ url_for('pages.admin_doctors_create') }}" class="bg-cyan-700 text-white px-4 py-2 rounded">+ Add Doctor</a>
+        <a href="{{ url_for('pages.create_specialties') }}" class="bg-slate-700 text-white px-4 py-2 rounded">Seed Specialties</a>
+        <a href=" {{ url_for('pages.add_doctors') }}" class="bg-slate-700 text-white px-4 py-2 rounded">Seed Doctors</a>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     </div>
 
     <table class="w-full mt-6 border">
@@ -31,8 +32,8 @@
             <td class="p-3">{{ doctor.license_number }}</td>
             <td class="p-3">{{ doctor.availability }}</td>
             <td class="p-3 flex gap-2 items-center">
-                <a href="/update/doctor/{{ doctor.id }}" class="text-cyan-700 font-bold">Edit</a>
-                <form method="POST" action="/delete/doctor/{{ doctor.id }}" onsubmit="return confirm('Delete this doctor?')">
+                <a href="{{ url_for('pages.update_doctor', doctor_id=doctor.id) }}" class="text-cyan-700 font-bold">Edit</a>
+                <form method="POST" action="{{ url_for('pages.delete_doctor', doctor_id=doctor.id) }}" onsubmit="return confirm('Delete this doctor?')">
                     <button class="text-red-600 font-bold">Delete</button>
                 </form>
             </td>

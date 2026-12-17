@@ -1,14 +1,26 @@
 from flask import Flask
 from flask_migrate import Migrate
 from pkg.config import DevelopmentConfig
-from pkg.models import db, Doctor
+from flask_wtf.csrf import CSRFProtect
 
-app = Flask(__name__)
+#application factory function
+def create_app():
+    from pkg.models import db
+    from pkg.page import page_bp
 
-app.config.from_object(DevelopmentConfig)
+    app = Flask(__name__)
 
-db.init_app(app)
+    app.config.from_object(DevelopmentConfig)
 
-migrate = Migrate(app, db)
+    db.init_app(app)
+    migrate = Migrate(app, db)
+    csrf = CSRFProtect(app) #This ensures that the app is now more secure than before(Checks if we have the csrf token)
 
-from pkg import page_routes
+    app.register_blueprint(page_bp, url_prefix='/pages')
+
+
+    return app
+
+app = create_app()
+
+

@@ -1,0 +1,31 @@
+<!-- HEADER -->
+<header class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="{{ url_for('pages.home') }}" class="flex items-center gap-2">
+            <span class="w-10 h-10 rounded-xl bg-cyan-700 text-white grid place-items-center text-2xl font-bold">+</span>
+            <span class="text-xl font-extrabold text-slate-900">Clinic<span class="text-cyan-700">Master</span></span>
+        </a>
+        
+        <nav class="hidden md:flex gap-8 text-slate-600">
+            <a class="nav-link" href="{{ url_for('pages.home') }}">Home</a>
+            <a class="nav-link" href="{{ url_for('pages.doctors') }}">Doctors</a>
+            <a class="nav-link" href="{{ url_for('pages.specialties') }}">Specialties</a>
+            <a class="nav-link" href="{{ url_for('pages.contact') }}">Contact</a>
+        </nav>
+        
+        <div class="hidden md:flex items-center gap-3">
+            <a href="{{ url_for('pages.register') }}" class="text-sm font-semibold text-cyan-700">Register</a>
+            <a href="{{ url_for('pages.login') }}" class="bg-cyan-700 text-white px-5 py-2.5 rounded-full font-semibold">Login</a>
+        </div>
+        
+        <button id="menuBtn" class="md:hidden text-2xl px-2">☰</button>
+    </div>
+    
+    <div id="mobileMenu" class="hidden md:hidden border-t px-4 py-4 flex flex-col gap-3 bg-white">
+        <a href="{{ url_for('pages.home') }}">Home</a>
+        <a href="{{ url_for('pages.doctors') }}">Doctors</a>
+        <a href="{{ url_for('pages.specialties') }}">Specialties</a>
+        <a href="{{ url_for('pages.contact') }}">Contact</a>
+        <a href="{{ url_for('pages.contact') }}" class="bg-cyan-700 text-white px-4 py-2 rounded-full text-center">Book Appointment</a>
+    </div>
+</header>

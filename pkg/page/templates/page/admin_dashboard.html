@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold">Administrator Dashboard</h1>
+    <p class="mt-2 text-slate-600">Welcome, Administrator.</p>
+    <ul class="mt-6 space-y-3">
+        <li><a href="{{ url_for('pages.admin_doctors') }}" class="text-cyan-700 font-semibold">Manage Doctors</a></li>
+        <li><a href="{{ url_for('pages.admin_doctors') }}" class="text-cyan-700 font-semibold">Manage Specialties</a></li>
+        <li><a href="{{ url_for('pages.logout') }}" class="text-red-600 font-semibold">Logout</a></li>
+    </ul>
+</section>
+{% endblock %}
