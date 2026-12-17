@@ -1,19 +1,18 @@
 from flask import render_template, request, redirect, url_for, flash, session
-from pkg.models import db, Doctor, Specialty, Patient, Appointment
 from werkzeug.security import generate_password_hash, check_password_hash
-from pkg.models import db, User, Patient, Doctor
+
+from pkg.models import db, Doctor, Specialty, Patient, Appointment, User
 from pkg.forms import RegisterForm, LoginForm
 from . import page_bp
+
+
+# ---------------- PUBLIC PAGES ----------------
 
 @page_bp.route('/')
 def home():
     return render_template('page/index.html')
 
-@page_bp.route('/navbar/')
-def navbar():
-    return render_template('page/navbar.html')
 
-# Task 9 + Task 11 - Doctors page with ORM filter
 @page_bp.route('/doctors')
 def doctors():
     specialty_slug = request.args.get('specialty')
@@ -23,27 +22,20 @@ def doctors():
         doctors_list = db.session.query(Doctor).all()
     return render_template('page/doctors.html', doctors=doctors_list)
 
+
 @page_bp.route('/specialties/')
 def specialties():
     specialties_list = db.session.query(Specialty).all()
     return render_template('page/specialties.html', specialties=specialties_list)
 
+
 @page_bp.route('/contact/')
 def contact():
     return render_template('page/contact.html')
 
-# Task 11 - ORM Query Challenge examples
-@page_bp.route('/examples/')
-def examples():
-    # Doctor.query.all() # all doctors
-    # Doctor.query.filter_by(specialty_slug='cardiology').all() # cardiologists
-    # Doctor.query.filter_by(specialty_slug='dermatology').all() # dermatologists
-    # Doctor.query.order_by(Doctor.last_name.asc()).all() # alphabetical
-    # Doctor.query.filter(Doctor.last_name.like('%Osei%')).all() # search by name
-    # Specialty.query.filter_by(name='Cardiology').first().doctors # doctors in a specialty
-    return ''
 
-# Task 8 - Seed Specialties
+# ---------------- SEED ROUTES ----------------
+
 @page_bp.route('/create/specialties/')
 def create_specialties():
     cardiology = Specialty(name='Cardiology', description='Heart and blood vessels')
@@ -55,7 +47,7 @@ def create_specialties():
     db.session.commit()
     return 'Specialties created successfully'
 
-# Task 8 - Seed Doctors
+
 @page_bp.route('/add/doctors/')
 def add_doctors():
     amara = Doctor(first_name='Amara', last_name='Osei', email='amara.osei@clinicmaster.com', phone_number='08030000001', short_name='Amara', specialty_slug='cardiology', conditions='Heart health, hypertension, preventive screening', availability='Mon, Wed, Fri', license_number='MDCN/1001', consultation_fee=15000.00, image_filename='doctor-1.jpg', specialty_id=1)
@@ -70,23 +62,32 @@ def add_doctors():
     db.session.commit()
     return 'Doctors created successfully'
 
-# Task 10 - Admin Read
+
+# ---------------- ADMIN CRUD (protected) ----------------
+
 @page_bp.route('/admin/doctors')
 def admin_doctors():
+    if not session.get('user_id') or session.get('role') != 'admin':
+        flash('Access denied', 'danger')
+        return redirect(url_for('pages.login'))
     doctors_list = db.session.query(Doctor).all()
-    return render_template('admin.html', doctors=doctors_list)
+    return render_template('page/admin.html', doctors=doctors_list)
 
-# Task 10 - Admin Create - real form values
+
 @page_bp.route('/admin/doctors/create', methods=['GET', 'POST'])
 def admin_create_doctor():
+    if not session.get('user_id') or session.get('role') != 'admin':
+        flash('Access denied', 'danger')
+        return redirect(url_for('pages.login'))
+
     if request.method == 'POST':
         fname = request.form.get('first_name')
         lname = request.form.get('last_name')
         availability = request.form.get('availability')
         license_number = request.form.get('license_number')
-        if fname == '' or lname == '' or availability == '' or license_number == '':
+        if not fname or not lname or not availability or not license_number:
             flash('All fields are required', category='danger')
-            return redirect(url_for('admin_create_doctor'))
+            return redirect(url_for('pages.admin_create_doctor'))
         d = Doctor(
             first_name=fname, last_name=lname, email=request.form.get('email'),
             phone_number=request.form.get('phone_number'), short_name=fname,
@@ -100,17 +101,21 @@ def admin_create_doctor():
         db.session.add(d)
         db.session.commit()
         flash('Doctor created successfully!')
-        return redirect(url_for('admin_doctors'))
+        return redirect(url_for('pages.admin_doctors'))
     specialties_list = db.session.query(Specialty).all()
-    return render_template('admin_create.html', specialties=specialties_list)
+    return render_template('page/admin_create.html', specialties=specialties_list)
 
-# Task 10 - Admin Update - real form values, not Test
+
 @page_bp.route('/update/doctor/<int:doctor_id>', methods=['GET', 'POST'])
 def update_doctor(doctor_id):
+    if not session.get('user_id') or session.get('role') != 'admin':
+        flash('Access denied', 'danger')
+        return redirect(url_for('pages.login'))
+
     d = Doctor.query.get(doctor_id)
     if not d:
         flash('Doctor not found.')
-        return redirect(url_for('admin_doctors'))
+        return redirect(url_for('pages.admin_doctors'))
     if request.method == 'POST':
         d.first_name = request.form.get('first_name')
         d.last_name = request.form.get('last_name')
@@ -124,22 +129,28 @@ def update_doctor(doctor_id):
         d.specialty_slug = request.form.get('specialty_slug')
         db.session.commit()
         flash('Doctor updated successfully!')
-        return redirect(url_for('admin_doctors'))
+        return redirect(url_for('pages.admin_doctors'))
     specialties_list = db.session.query(Specialty).all()
-    return render_template('admin_edit.html', doctor=d, specialties=specialties_list)
+    return render_template('page/admin_edit.html', doctor=d, specialties=specialties_list)
 
-# Task 10 - Admin Delete
+
 @page_bp.route('/delete/doctor/<int:doctor_id>', methods=['POST'])
 def delete_doctor(doctor_id):
+    if not session.get('user_id') or session.get('role') != 'admin':
+        flash('Access denied', 'danger')
+        return redirect(url_for('pages.login'))
+
     d = db.session.query(Doctor).get(doctor_id)
     if not d:
         flash('Doctor not found.')
-        return redirect(url_for('admin_doctors'))
+        return redirect(url_for('pages.admin_doctors'))
     db.session.delete(d)
     db.session.commit()
     flash('Doctor deleted successfully!')
-    return redirect(url_for('admin_doctors'))
+    return redirect(url_for('pages.admin_doctors'))
 
+
+# ---------------- AUTH: REGISTER / LOGIN / LOGOUT ----------------
 
 @page_bp.route('/register/', methods=['GET', 'POST'])
 def register():
@@ -154,7 +165,7 @@ def register():
             role=form.role.data
         )
         db.session.add(user)
-        db.session.flush()   # get user.id before commit
+        db.session.flush()
 
         if user.role == 'patient':
             patient = Patient(
@@ -185,13 +196,18 @@ def register():
         flash('Registration successful. Please log in.', 'success')
         return redirect(url_for('pages.login'))
 
-    # If GET or validation failed, re-render with form
     return render_template('page/register.html', form=form)
+
 
 @page_bp.route('/login/', methods=['GET', 'POST'])
 def login():
     if session.get('user_id'):
-        return redirect(url_for('pages.dashboard'))
+        role = session.get('role')
+        if role == 'admin':
+            return redirect(url_for('pages.admin_dashboard'))
+        elif role == 'doctor':
+            return redirect(url_for('pages.doctor_dashboard'))
+        return redirect(url_for('pages.patient_dashboard'))
 
     form = LoginForm()
     if form.validate_on_submit():
@@ -220,6 +236,8 @@ def logout():
     flash('You are now logged out', 'info')
     return redirect(url_for('pages.login'))
 
+
+# ---------------- ROLE DASHBOARDS ----------------
 
 @page_bp.route('/patient/dashboard/')
 def patient_dashboard():
